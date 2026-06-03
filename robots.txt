@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://atualdesign.com.br/sitemap.xml

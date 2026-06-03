@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demonstração de Vitrine — Atual Design</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --preto:    #0A0A0A;
+      --branco:   #FFFFFF;
+      --cinza:    #333333;
+      --header-h: 80px;
+      --tr:       0.3s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Barlow Condensed', sans-serif;
+      background: var(--preto);
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── HEADER ── */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--header-h);
+      background: rgba(10,10,10,0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 24px rgba(0,0,0,0.5);
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-wrap img {
+      height: 48px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      transition: color var(--tr);
+    }
+    .nav-links a:hover { color: var(--branco); }
+
+    .nav-vitrine {
+      color: var(--branco) !important;
+      border: 1px solid rgba(255,255,255,0.4) !important;
+      background: rgba(255,255,255,0.1) !important;
+      border-radius: 6px;
+      padding: 0.4rem 0.9rem;
+    }
+    .nav-vitrine:hover  { background: rgba(255,255,255,0.18) !important; }
+    .nav-vitrine.active {
+      background: var(--branco) !important;
+      color: var(--preto) !important;
+      border-color: var(--branco) !important;
+    }
+
+    .nav-cta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: var(--branco) !important;
+      color: var(--preto) !important;
+      padding: 0.52rem 1.4rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--branco);
+      transition: all var(--tr);
+    }
+    .nav-cta:hover {
+      background: #e5e5e5 !important;
+      transform: translateY(-1px);
+    }
+
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--branco);
+      border-radius: 2px;
+      transition: all var(--tr);
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    /* ── MOBILE NAV ── */
+    #navMenu {
+      position: fixed;
+      top: var(--header-h);
+      left: 0; right: 0;
+      background: rgba(10,10,10,0.98);
+      backdrop-filter: blur(16px);
+      z-index: 999;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    #navMenu.open { max-height: 460px; padding: 20px 0 28px; }
+    #navMenu a {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      padding: 14px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: color var(--tr), background var(--tr);
+    }
+    #navMenu a:hover { color: var(--branco); background: rgba(255,255,255,0.04); }
+    #navMenu .nav-vitrine {
+      color: var(--branco) !important;
+      border-left: 3px solid rgba(255,255,255,0.5) !important;
+      background: rgba(255,255,255,0.06) !important;
+      border-radius: 0 !important;
+      border-top: none !important; border-right: none !important; border-bottom: none !important;
+    }
+    #navMenu .nav-vitrine.active { background: rgba(255,255,255,0.12) !important; }
+    #navMenu .nav-cta {
+      display: block;
+      margin: 16px 24px 0;
+      text-align: center;
+      border-radius: 6px;
+      padding: 13px 24px !important;
+      border-bottom: none !important;
+    }
+
+    /* ── IFRAME ── */
+    #vitrine-wrapper {
+      position: fixed;
+      top: var(--header-h);
+      left: 0; right: 0; bottom: 0;
+      overflow: hidden;
+    }
+
+    #vitrine-frame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ── RESPONSIVIDADE ── */
+    @media (max-width: 1023px) {
+      :root { --header-h: 68px; }
+      .nav-links  { display: none; }
+      .hamburger  { display: flex; }
+      .logo-wrap img { height: 42px; }
+    }
+    @media (max-width: 768px) {
+      .logo-wrap img { height: 36px; }
+    }
+    @media (max-width: 480px) {
+      :root { --header-h: 60px; }
+      .logo-wrap img { height: 32px; }
+    }
+    @media (max-width: 360px) {
+      :root { --header-h: 56px; }
+      .logo-wrap img { height: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-wrap" aria-label="Atual Design — Início">
+        <img src="images/logo.png" alt="Atual Design">
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#produtos">Produtos</a>
+        <a href="index.html#servicos">Serviços</a>
+        <a href="vitrine.html" class="nav-vitrine active">
+          <i class="fa-solid fa-store"></i> Vitrine
+        </a>
+        <a href="index.html#contato">Contato</a>
+        <a href="https://wa.me/5566999996040" target="_blank" rel="noopener noreferrer" class="nav-cta">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── MOBILE NAV ── -->
+  <nav id="navMenu" aria-label="Menu mobile">
+    <a href="index.html#sobre">Sobre</a>
+    <a href="index.html#produtos">Produtos</a>
+    <a href="index.html#servicos">Serviços</a>
+    <a href="vitrine.html" class="nav-vitrine active">
+      <i class="fa-solid fa-store"></i> Vitrine Online
+    </a>
+    <a href="index.html#contato">Contato</a>
+    <a href="https://wa.me/5566999996040" target="_blank" rel="noopener noreferrer" class="nav-cta">
+      <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
+    </a>
+  </nav>
+
+  <!-- ── VITRINE IFRAME ── -->
+  <div id="vitrine-wrapper">
+    <iframe
+      id="vitrine-frame"
+      src="https://atualdesign.egestor.com.br/vitrine/"
+      title="Vitrine Atual Design — Estofados sob medida"
+      allowfullscreen
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <script>
+    /* ── RESIZE DINÂMICO ── */
+    function resizeFrame() {
+      const headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 80;
+      document.getElementById('vitrine-wrapper').style.top = headerH + 'px';
+    }
+    resizeFrame();
+    window.addEventListener('resize', resizeFrame);
+
+    /* ── HAMBURGER ── */
+    const hamburger = document.getElementById('hamburger');
+    const navMenu   = document.getElementById('navMenu');
+    hamburger.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
+    });
+    navMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', false);
+      });
+    });
+  </script>
+</body>
+</html>

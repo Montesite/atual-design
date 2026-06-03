@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atual Design</title>
+  <meta name="description" content="Atual Design — Estofados sob medida com design exclusivo, conforto e durabilidade em Mato Grosso. Sofás, poltronas, camas, cabeceiras e reformas premium.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0A0A0A">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Atual Design">
+  <meta property="og:description" content="Estofados sob medida com design exclusivo, conforto e durabilidade. Do seu jeito.">
+  <meta property="og:image" content="images/logo.png">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Atual Design">
+  <meta name="twitter:description" content="Estofados sob medida com design exclusivo, conforto e durabilidade. Do seu jeito.">
+  <meta name="twitter:image" content="images/logo.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ══════════════════════════════════
+       VARIÁVEIS
+    ══════════════════════════════════ */
+    :root {
+      --preto:       #0A0A0A;
+      --preto-soft:  #111111;
+      --cinza-esc:   #1A1A1A;
+      --cinza-med:   #2A2A2A;
+      --cinza-brd:   #333333;
+      --cinza-400:   #666666;
+      --cinza-300:   #888888;
+      --cinza-200:   #BBBBBB;
+      --cinza-100:   #E5E5E5;
+      --cinza-50:    #F5F5F3;
+      --branco:      #FFFFFF;
+      --destaque:    #C8C0B4;
+      --ff-titulo:   'Playfair Display', serif;
+      --ff-cond:     'Barlow Condensed', sans-serif;
+      --ff-corpo:    'Inter', sans-serif;
+      --tr:          0.3s ease;
+      --radius:      10px;
+      --header-h:    80px;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--ff-corpo);
+      background: var(--branco);
+      color: var(--preto);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section { padding: 96px 0; }
+
+    /* ══════════════════════════════════
+       COMPONENTES GLOBAIS
+    ══════════════════════════════════ */
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--ff-cond);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--cinza-400);
+      margin-bottom: 16px;
+    }
+    .section-tag::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--cinza-400);
+      flex-shrink: 0;
+    }
+    .section-tag.light { color: var(--cinza-200); }
+    .section-tag.light::before { background: var(--cinza-200); }
+
+    .section-title {
+      font-family: var(--ff-titulo);
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+      color: var(--preto);
+      margin-bottom: 18px;
+    }
+    .section-title.white { color: var(--branco); }
+    .section-title em { font-style: italic; color: var(--cinza-400); }
+    .section-title.white em { color: var(--destaque); }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--cinza-400);
+      max-width: 560px;
+      line-height: 1.8;
+      margin-bottom: 52px;
+    }
+    .section-desc.white { color: rgba(255,255,255,0.5); }
+
+    /* ── BOTÕES ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--ff-cond);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all var(--tr);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-preto {
+      background: var(--preto);
+      color: var(--branco);
+      border-color: var(--preto);
+    }
+    .btn-preto:hover {
+      background: var(--cinza-esc);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--preto);
+      border-color: rgba(0,0,0,0.3);
+    }
+    .btn-outline:hover {
+      background: var(--preto);
+      color: var(--branco);
+      border-color: var(--preto);
+      transform: translateY(-2px);
+    }
+    .btn-outline-white {
+      background: rgba(255,255,255,0.08);
+      color: var(--branco);
+      border-color: rgba(255,255,255,0.4);
+    }
+    .btn-outline-white:hover {
+      background: var(--branco);
+      color: var(--preto);
+      border-color: var(--branco);
+      transform: translateY(-2px);
+    }
+    .btn-branco {
+      background: var(--branco);
+      color: var(--preto);
+      border-color: var(--branco);
+    }
+    .btn-branco:hover {
+      background: var(--cinza-100);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255,255,255,0.15);
+    }
+
+    /* Ripple */
+    .btn { position: relative; overflow: hidden; }
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: rippleAnim 0.55s linear;
+      background: rgba(255,255,255,0.2);
+      pointer-events: none;
+    }
+    @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+
+    /* ══════════════════════════════════
+       HEADER
+    ══════════════════════════════════ */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: var(--header-h);
+      background: rgba(10,10,10,0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: box-shadow var(--tr);
+    }
+    #header.scrolled {
+      box-shadow: 0 4px 32px rgba(0,0,0,0.5);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .logo-wrap img {
+      height: 48px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .nav-links a {
+      font-family: var(--ff-cond);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      transition: color var(--tr);
+    }
+    .nav-links a:hover { color: var(--branco); }
+
+    .nav-vitrine {
+      color: var(--branco) !important;
+      border: 1px solid rgba(255,255,255,0.4) !important;
+      background: rgba(255,255,255,0.08) !important;
+      border-radius: 6px;
+      padding: 0.4rem 0.9rem;
+    }
+    .nav-vitrine:hover { background: rgba(255,255,255,0.16) !important; }
+
+    .nav-cta {
+      background: var(--branco) !important;
+      color: var(--preto) !important;
+      font-family: var(--ff-cond);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.52rem 1.4rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--branco);
+      transition: all var(--tr);
+    }
+    .nav-cta:hover {
+      background: var(--cinza-100) !important;
+      transform: translateY(-1px);
+    }
+
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--branco);
+      border-radius: 2px;
+      transition: all var(--tr);
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* ── NAV MOBILE ── */
+    #navMenu {
+      position: fixed;
+      top: var(--header-h);
+      left: 0; right: 0;
+      background: rgba(10,10,10,0.98);
+      backdrop-filter: blur(16px);
+      z-index: 999;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    #navMenu.open { max-height: 440px; padding: 20px 0 28px; }
+    #navMenu a {
+      display: block;
+      font-family: var(--ff-cond);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      padding: 14px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: color var(--tr), background var(--tr);
+    }
+    #navMenu a:hover { color: var(--branco); background: rgba(255,255,255,0.04); }
+    #navMenu .nav-vitrine {
+      color: var(--branco) !important;
+      border-left: 3px solid rgba(255,255,255,0.5) !important;
+      background: rgba(255,255,255,0.06) !important;
+      border-radius: 0 !important;
+      border-top: none !important; border-right: none !important; border-bottom: none !important;
+    }
+    #navMenu .nav-cta {
+      display: block;
+      margin: 16px 24px 0;
+      text-align: center;
+      border-radius: 6px;
+      padding: 13px 24px !important;
+      border-bottom: none !important;
+    }
+
+    /* ══════════════════════════════════
+       HERO
+    ══════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      padding-top: var(--header-h);
+      display: flex;
+      align-items: center;
+      background-color: var(--preto);
+      background-image:
+        linear-gradient(135deg, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.75) 100%),
+        url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(255,255,255,0.012) 80px, rgba(255,255,255,0.012) 81px),
+        repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(255,255,255,0.012) 80px, rgba(255,255,255,0.012) 81px);
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--branco), var(--cinza-400));
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--ff-cond);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      animation: slideDown 0.7s ease 0.3s both;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .hero-text h1 {
+      font-family: var(--ff-titulo);
+      font-size: clamp(3rem, 6vw, 5.2rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: 1px;
+      color: var(--branco);
+      margin-bottom: 16px;
+      animation: revealH1 0.9s cubic-bezier(0.22,1,0.36,1) 0.5s both;
+    }
+    @keyframes revealH1 {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .hero-slogan {
+      font-family: var(--ff-titulo);
+      font-style: italic;
+      font-size: clamp(1.2rem, 2.5vw, 1.75rem);
+      font-weight: 400;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 3px;
+      margin-bottom: 28px;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.8;
+      max-width: 480px;
+      margin-bottom: 44px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* visual lado direito */
+    .hero-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-logo-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-logo-wrap::before {
+      content: '';
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+    }
+    .hero-logo-big {
+      width: 100%;
+      max-width: 340px;
+      filter: brightness(0) invert(1);
+      position: relative;
+      z-index: 1;
+      animation: floatLogo 7s ease-in-out infinite;
+    }
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-14px); }
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 44px;
+      margin-top: 52px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-stat strong {
+      display: block;
+      font-family: var(--ff-titulo);
+      font-size: 2rem;
+      color: var(--branco);
+      line-height: 1;
+    }
+    .hero-stat span {
+      font-family: var(--ff-cond);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.38);
+    }
+
+    .hero-stripe {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--branco), transparent);
+    }
+
+    /* ══════════════════════════════════
+       MARQUEE
+    ══════════════════════════════════ */
+    .marquee-strip {
+      background: var(--preto-soft);
+      border-top: 1px solid var(--cinza-brd);
+      border-bottom: 1px solid var(--cinza-brd);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--ff-cond);
+      font-size: 0.88rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      padding: 0 32px;
+    }
+    .marquee-item i { font-size: 0.4rem; opacity: 0.4; }
+    @keyframes marqueeScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ══════════════════════════════════
+       SOBRE
+    ══════════════════════════════════ */
+    #sobre {
+      background: var(--cinza-50);
+    }
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .sobre-visual {
+      position: relative;
+      padding-bottom: 32px;
+      padding-right: 32px;
+    }
+    .sobre-img-main {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+    }
+    .sobre-img-main::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,0,0,0.15) 0%, transparent 60%);
+    }
+    .sobre-img-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .sobre-visual:hover .sobre-img-main img { transform: scale(1.04); }
+    .sobre-badge {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: var(--preto);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+      border: 4px solid var(--cinza-50);
+    }
+    .sobre-badge strong {
+      font-family: var(--ff-titulo);
+      font-size: 1.9rem;
+      color: var(--branco);
+      line-height: 1;
+    }
+    .sobre-badge span {
+      font-family: var(--ff-cond);
+      font-size: 0.6rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+    }
+
+    .sobre-list {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .sobre-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.93rem;
+      color: #555;
+      line-height: 1.55;
+    }
+    .sobre-item-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--preto);
+      font-size: 0.82rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .sobre-item strong { font-weight: 600; color: var(--preto); }
+
+    .sobre-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 36px;
+    }
+
+    /* ══════════════════════════════════
+       PRODUTOS
+    ══════════════════════════════════ */
+    #produtos {
+      background: var(--preto);
+    }
+    .produtos-intro {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .produtos-intro .section-desc {
+      margin: 0 auto 0;
+      text-align: center;
+    }
+    .produtos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+    .produto-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--cinza-esc);
+    }
+    .produto-card-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+    }
+    .produto-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+      filter: grayscale(40%);
+    }
+    .produto-card:hover .produto-card-img img {
+      transform: scale(1.08);
+      filter: grayscale(0%);
+    }
+    .produto-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.1) 55%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px 24px;
+      transition: background var(--tr);
+    }
+    .produto-card:hover .produto-card-overlay {
+      background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.1) 100%);
+    }
+    .produto-card-icon {
+      font-size: 1.3rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 12px;
+      transition: color var(--tr);
+    }
+    .produto-card:hover .produto-card-icon { color: var(--branco); }
+    .produto-card h3 {
+      font-family: var(--ff-titulo);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--branco);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .produto-card p {
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+      transform: translateY(8px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    .produto-card:hover p {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ══════════════════════════════════
+       SERVIÇOS
+    ══════════════════════════════════ */
+    #servicos {
+      background: var(--branco);
+    }
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .servicos-visual {
+      position: relative;
+    }
+    .servicos-img {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .servicos-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%);
+      transition: filter 0.5s ease, transform 0.5s ease;
+    }
+    .servicos-visual:hover .servicos-img img {
+      filter: grayscale(0%);
+      transform: scale(1.03);
+    }
+    .servicos-detalhe {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--preto);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--branco);
+      padding: 8px;
+    }
+    .servicos-detalhe i { font-size: 1.4rem; }
+    .servicos-detalhe span {
+      font-family: var(--ff-cond);
+      font-size: 0.6rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+      opacity: 0.7;
+    }
+
+    .servicos-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .servico-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 22px;
+      border: 1px solid var(--cinza-100);
+      border-radius: 12px;
+      transition: border-color var(--tr), box-shadow var(--tr), transform var(--tr);
+    }
+    .servico-item:hover {
+      border-color: var(--cinza-brd);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+      transform: translateX(4px);
+    }
+    .servico-num {
+      font-family: var(--ff-titulo);
+      font-size: 2rem;
+      color: var(--cinza-100);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 40px;
+    }
+    .servico-txt h3 {
+      font-family: var(--ff-cond);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--preto);
+      margin-bottom: 4px;
+    }
+    .servico-txt p {
+      font-size: 0.88rem;
+      color: var(--cinza-400);
+      line-height: 1.65;
+    }
+
+    /* ══════════════════════════════════
+       MVV
+    ══════════════════════════════════ */
+    #mvv {
+      background-color: var(--preto);
+      background-image:
+        linear-gradient(135deg, rgba(10,10,10,0.93) 0%, rgba(10,10,10,0.82) 100%),
+        url('images/sofa-madeira.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+      overflow: hidden;
+    }
+    #mvv::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(255,255,255,0.012) 80px, rgba(255,255,255,0.012) 81px),
+        repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(255,255,255,0.012) 80px, rgba(255,255,255,0.012) 81px);
+      pointer-events: none;
+    }
+    .mvv-header {
+      text-align: center;
+      margin-bottom: 60px;
+      position: relative;
+    }
+    .mvv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      position: relative;
+    }
+    .mvv-card {
+      background: var(--cinza-esc);
+      padding: 48px 36px;
+      transition: background var(--tr);
+    }
+    .mvv-card:hover { background: #222; }
+    .mvv-card-num {
+      font-family: var(--ff-titulo);
+      font-size: 3.5rem;
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+      margin-bottom: -16px;
+    }
+    .mvv-icon {
+      width: 52px; height: 52px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 20px;
+    }
+    .mvv-card h3 {
+      font-family: var(--ff-titulo);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--branco);
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+    .mvv-card p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.82;
+    }
+
+    /* ══════════════════════════════════
+       VALORES
+    ══════════════════════════════════ */
+    #valores {
+      background: var(--cinza-50);
+      padding: 96px 0;
+    }
+    .valores-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .valores-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .valor-card {
+      background: var(--branco);
+      border: 1px solid var(--cinza-100);
+      border-radius: 14px;
+      padding: 36px 28px;
+      transition: border-color var(--tr), box-shadow var(--tr), transform var(--tr);
+    }
+    .valor-card:hover {
+      border-color: var(--cinza-brd);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.07);
+      transform: translateY(-4px);
+    }
+    .valor-num {
+      font-family: var(--ff-titulo);
+      font-size: 2.5rem;
+      color: var(--cinza-100);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .valor-card h3 {
+      font-family: var(--ff-cond);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--preto);
+      margin-bottom: 8px;
+    }
+    .valor-card p {
+      font-size: 0.88rem;
+      color: var(--cinza-400);
+      line-height: 1.72;
+    }
+
+    /* ══════════════════════════════════
+       DEPOIMENTOS
+    ══════════════════════════════════ */
+    #depoimentos {
+      background: var(--preto);
+      padding: 96px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .depo-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .depo-cta-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--cinza-esc);
+      border: 1px solid var(--cinza-brd);
+      border-radius: 20px;
+      padding: 56px 48px;
+      text-align: center;
+    }
+    .depo-cta-box i {
+      font-size: 2.8rem;
+      color: rgba(255,255,255,0.2);
+      margin-bottom: 20px;
+    }
+    .depo-cta-box p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.52);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+    .stars i { color: #F5C518; font-size: 1.2rem; }
+
+    /* ══════════════════════════════════
+       CONTATO
+    ══════════════════════════════════ */
+    #contato {
+      background: var(--cinza-50);
+    }
+    .contato-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .contato-itens {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .contato-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 18px;
+      background: var(--branco);
+      border: 1px solid var(--cinza-100);
+      border-radius: 12px;
+      transition: border-color var(--tr), box-shadow var(--tr);
+    }
+    .contato-item:hover {
+      border-color: var(--cinza-brd);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .contato-icon {
+      width: 46px; height: 46px;
+      border-radius: 10px;
+      background: var(--preto);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      color: var(--branco);
+      flex-shrink: 0;
+    }
+    .contato-txt strong {
+      display: block;
+      font-family: var(--ff-cond);
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cinza-300);
+      margin-bottom: 2px;
+    }
+    .contato-txt a,
+    .contato-txt span {
+      font-size: 0.9rem;
+      color: var(--preto);
+      transition: color var(--tr);
+    }
+    .contato-txt a:hover { color: var(--cinza-400); }
+
+    .horario-box {
+      background: var(--branco);
+      border: 1px solid var(--cinza-100);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 28px;
+    }
+    .horario-box h3 {
+      font-family: var(--ff-cond);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cinza-300);
+      margin-bottom: 10px;
+    }
+    .horario-box p {
+      font-size: 0.92rem;
+      color: var(--preto);
+      line-height: 1.75;
+    }
+    .horario-box p strong { font-weight: 600; }
+
+    .sociais {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .social-btn {
+      width: 44px; height: 44px;
+      border-radius: 8px;
+      background: var(--branco);
+      border: 1px solid var(--cinza-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      color: var(--cinza-400);
+      transition: all var(--tr);
+    }
+    .social-btn:hover {
+      background: var(--preto);
+      border-color: var(--preto);
+      color: var(--branco);
+      transform: translateY(-2px);
+    }
+
+    .map-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--cinza-100);
+      position: sticky;
+      top: calc(var(--header-h) + 24px);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 420px;
+      display: block;
+      border: none;
+      filter: grayscale(30%);
+    }
+
+    /* ══════════════════════════════════
+       FOOTER
+    ══════════════════════════════════ */
+    #footer {
+      background: var(--preto);
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer-stripe {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--branco), transparent);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px 0 32px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-logo img {
+      height: 80px;
+      filter: brightness(0) invert(1);
+    }
+    .footer-info {
+      font-family: var(--ff-cond);
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      color: rgba(255,255,255,0.3);
+      text-align: center;
+      line-height: 1.75;
+    }
+    .footer-info strong { color: rgba(255,255,255,0.5); }
+    .footer-copy {
+      font-family: var(--ff-cond);
+      font-size: 0.7rem;
+      text-align: center;
+      color: rgba(255,255,255,0.18);
+      padding-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ══════════════════════════════════
+       FLUTUANTES
+    ══════════════════════════════════ */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 900;
+    }
+    .wa-float a {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      color: var(--branco);
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 18px rgba(37,211,102,0.35);
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .wa-float a:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 26px rgba(37,211,102,0.5);
+    }
+
+    .scroll-top {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      z-index: 900;
+      width: 44px; height: 44px;
+      border-radius: 8px;
+      background: var(--preto);
+      border: 1px solid var(--cinza-brd);
+      color: var(--branco);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--tr), transform var(--tr);
+    }
+    .scroll-top.show { opacity: 1; pointer-events: all; }
+    .scroll-top:hover { transform: translateY(-2px); }
+
+    /* ══════════════════════════════════
+       ANIMAÇÕES
+    ══════════════════════════════════ */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+    .fade-left {
+      opacity: 0;
+      transform: translateX(-28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-left.visible { opacity: 1; transform: none; }
+    .fade-right {
+      opacity: 0;
+      transform: translateX(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-right.visible { opacity: 1; transform: none; }
+    .fade-scale {
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-scale.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.05s; }
+    .d2 { transition-delay: 0.15s; }
+    .d3 { transition-delay: 0.25s; }
+    .d4 { transition-delay: 0.35s; }
+    .d5 { transition-delay: 0.45s; }
+    .d6 { transition-delay: 0.55s; }
+
+    /* Barra de progresso */
+    #scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--branco);
+      z-index: 2000;
+      transition: width 0.1s linear;
+    }
+
+    /* ══════════════════════════════════
+       RESPONSIVIDADE COMPLETA
+    ══════════════════════════════════ */
+
+    /* ── Tablet landscape (≤1199px) ── */
+    @media (max-width: 1199px) {
+      .hero-inner     { gap: 48px; }
+      .sobre-grid     { gap: 52px; }
+      .produtos-grid  { grid-template-columns: repeat(2, 1fr); }
+      .mvv-card       { padding: 40px 28px; }
+      .vitrine-box    { padding: 56px 40px; }
+    }
+
+    /* ── Tablet / hamburger (≤1023px) ── */
+    @media (max-width: 1023px) {
+      .nav-links   { display: none; }
+      .hamburger   { display: flex; }
+
+      /* hero */
+      .hero-inner  { grid-template-columns: 1fr; gap: 0; }
+      .hero-visual { display: none; }
+      .hero-text   { text-align: center; }
+      .hero-tag    { margin-left: auto; margin-right: auto; }
+      .hero-desc   { text-align: center; margin-left: auto; margin-right: auto; }
+      .hero-btns   { justify-content: center; }
+      .hero-stats  { justify-content: center; gap: 40px; }
+
+      /* sobre */
+      .sobre-grid   { grid-template-columns: 1fr; gap: 0; }
+      .sobre-visual { display: none; }
+      .sobre-btns   { justify-content: center; }
+
+      /* serviços — mostra visual em cima em tablet */
+      .servicos-grid   { grid-template-columns: 1fr; gap: 44px; }
+      .servicos-visual { display: block; max-width: 560px; margin: 0 auto; }
+
+      /* grids */
+      .mvv-grid    { grid-template-columns: 1fr 1fr; gap: 2px; }
+      .valores-grid{ grid-template-columns: 1fr 1fr; gap: 16px; }
+      .produtos-grid { grid-template-columns: 1fr 1fr; }
+
+      /* contato */
+      .contato-grid { grid-template-columns: 1fr; gap: 40px; }
+      .map-wrap     { position: static; }
+
+      /* vitrine box */
+      .vitrine-box { padding: 52px 36px; }
+    }
+
+    /* ── Tablet pequeno (≤899px) ── */
+    @media (max-width: 899px) {
+      section { padding: 80px 0; }
+      #vitrine-cta { padding: 80px 0; }
+      #valores     { padding: 80px 0; }
+      #depoimentos { padding: 80px 0; }
+
+      .mvv-card    { padding: 36px 24px; }
+      .mvv-card h3 { font-size: 1.35rem; }
+
+      .produto-card-img { aspect-ratio: 4/3; }
+
+      .servico-item { padding: 18px; gap: 14px; }
+    }
+
+    /* ── Mobile largo (≤767px) ── */
+    @media (max-width: 767px) {
+      :root { --header-h: 68px; }
+      section    { padding: 68px 0; }
+      #vitrine-cta { padding: 68px 0; }
+      #valores   { padding: 68px 0; }
+      #depoimentos { padding: 68px 0; }
+      .container { padding: 0 1.25rem; }
+
+      /* logo */
+      .logo-wrap img { height: 40px; }
+
+      /* hero */
+      .hero-text h1  { font-size: clamp(2.6rem, 8vw, 3.8rem); }
+      .hero-slogan   { font-size: clamp(1.1rem, 3vw, 1.5rem); letter-spacing: 2.5px; }
+      .hero-desc     { font-size: 0.95rem; }
+      .hero-stats    { gap: 28px; flex-wrap: wrap; }
+      .hero-stat strong { font-size: 1.75rem; }
+
+      /* section titles */
+      .section-title { font-size: clamp(2rem, 6vw, 2.8rem); }
+      .section-desc  { font-size: 0.95rem; margin-bottom: 40px; }
+
+      /* produtos */
+      .produtos-grid { grid-template-columns: 1fr 1fr; gap: 2px; }
+      .produto-card-img { aspect-ratio: 3/4; }
+
+      /* grids */
+      .mvv-grid    { grid-template-columns: 1fr; }
+      .valores-grid{ grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      /* servicos */
+      .servicos-visual { max-width: 100%; }
+      .servicos-img    { aspect-ratio: 16/9; }
+
+      /* vitrine */
+      .vitrine-box { padding: 44px 28px; }
+      .vitrine-box-icon { font-size: 2.4rem; }
+
+      /* depoimentos */
+      .depo-cta-box { padding: 44px 28px; }
+
+      /* contato */
+      .contato-item  { padding: 14px 16px; gap: 14px; }
+      .contato-icon  { width: 42px; height: 42px; font-size: 0.88rem; }
+      .map-wrap iframe { height: 360px; }
+
+      /* footer */
+      .footer-inner { flex-direction: column; align-items: center; text-align: center; gap: 24px; }
+      .footer-logo  { margin: 0 auto; }
+      .footer-info  { text-align: center; font-size: 0.78rem; }
+      .footer-logo img { height: 64px; }
+    }
+
+    /* ── Mobile médio (≤599px) ── */
+    @media (max-width: 599px) {
+      :root { --header-h: 64px; }
+      section    { padding: 56px 0; }
+      #vitrine-cta { padding: 56px 0; }
+      #valores   { padding: 56px 0; }
+      #depoimentos { padding: 56px 0; }
+      .container { padding: 0 1.1rem; }
+
+      /* hero */
+      .hero-text h1  { font-size: clamp(2.2rem, 9vw, 3rem); }
+      .hero-slogan   { font-size: 1.1rem; letter-spacing: 2px; }
+      .hero-btns     { flex-direction: column; }
+      .hero-btns .btn{ width: 100%; justify-content: center; }
+      .hero-stats    { gap: 16px; flex-wrap: wrap; justify-content: center; }
+      .hero-stat strong { font-size: 1.6rem; }
+      .hero-stat span   { font-size: 0.65rem; }
+
+      /* section */
+      .section-title { font-size: clamp(1.75rem, 7vw, 2.2rem); }
+      .section-desc  { font-size: 0.92rem; margin-bottom: 32px; }
+
+      /* produtos */
+      .produtos-grid { grid-template-columns: 1fr; }
+      .produto-card-img { aspect-ratio: 16/9; }
+
+      /* mvv */
+      .mvv-card  { padding: 32px 22px; }
+      .mvv-card h3 { font-size: 1.3rem; }
+      .mvv-card p  { font-size: 0.88rem; }
+
+      /* valores */
+      .valores-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .valor-card   { padding: 28px 20px; }
+      .valor-num    { font-size: 2rem; }
+      .valor-card h3 { font-size: 0.9rem; }
+      .valor-card p  { font-size: 0.85rem; }
+
+      /* serviços */
+      .servico-item { padding: 16px 14px; gap: 12px; }
+      .servico-num  { font-size: 1.5rem; width: 32px; }
+      .servico-txt h3 { font-size: 0.88rem; }
+      .servico-txt p  { font-size: 0.84rem; }
+
+      /* vitrine */
+      .vitrine-box { padding: 40px 20px; border-radius: 14px; }
+      .vitrine-box-btns { flex-direction: column; }
+      .vitrine-box-btns .btn { width: 100%; justify-content: center; }
+
+      /* depoimentos */
+      .depo-cta-box { padding: 36px 20px; }
+      .depo-cta-box p { font-size: 0.9rem; }
+
+      /* contato */
+      .horario-box { padding: 16px 18px; }
+      .contato-txt a,
+      .contato-txt span { font-size: 0.85rem; word-break: break-word; }
+      .map-wrap iframe { height: 300px; }
+
+      /* sobre */
+      .sobre-btns { flex-direction: column; }
+      .sobre-btns .btn { width: 100%; justify-content: center; }
+      .sobre-item { gap: 12px; }
+      .sobre-item-icon { width: 32px; height: 32px; font-size: 0.78rem; }
+    }
+
+    /* ── Mobile padrão (≤479px) ── */
+    @media (max-width: 479px) {
+      :root { --header-h: 60px; }
+      section    { padding: 48px 0; }
+      #vitrine-cta { padding: 48px 0; }
+      #valores   { padding: 48px 0; }
+      #depoimentos { padding: 48px 0; }
+      .container { padding: 0 1rem; }
+
+      /* logo */
+      .logo-wrap img { height: 34px; }
+
+      /* hero */
+      .hero-text h1  { font-size: clamp(2rem, 10vw, 2.5rem); }
+      .hero-slogan   { font-size: 1rem; letter-spacing: 1.5px; }
+      .hero-tag      { font-size: 0.68rem; padding: 5px 12px; letter-spacing: 2.5px; }
+      .hero-stats    { flex-direction: column; align-items: center; gap: 12px;
+                       padding-top: 24px; margin-top: 24px; }
+      .hero-stat strong { font-size: 1.5rem; }
+
+      /* section */
+      .section-title { font-size: clamp(1.65rem, 8vw, 2rem); }
+      .section-desc  { font-size: 0.9rem; margin-bottom: 28px; }
+
+      /* mvv */
+      .mvv-card     { padding: 28px 18px; }
+      .mvv-icon     { width: 44px; height: 44px; font-size: 1rem; margin-bottom: 16px; }
+      .mvv-card h3  { font-size: 1.2rem; }
+      .mvv-card p   { font-size: 0.86rem; }
+
+      /* valores */
+      .valores-grid  { grid-template-columns: 1fr; gap: 10px; }
+      .valor-card    { padding: 24px 18px; }
+
+      /* servicos */
+      .servico-item   { padding: 14px 12px; }
+      .servico-num    { font-size: 1.3rem; width: 28px; }
+
+      /* vitrine */
+      .vitrine-box    { padding: 36px 18px; }
+      .vitrine-box-icon { font-size: 2rem; }
+
+      /* depo */
+      .depo-cta-box { padding: 32px 18px; }
+      .stars i      { font-size: 1rem; }
+
+      /* contato */
+      .contato-icon  { width: 38px; height: 38px; font-size: 0.82rem; }
+      .map-wrap iframe { height: 260px; }
+
+      /* footer */
+      .footer-logo img { height: 54px; }
+      .footer-info     { font-size: 0.74rem; }
+      .footer-copy     { font-size: 0.66rem; }
+
+      /* flutuantes */
+      .wa-float      { bottom: 16px; right: 16px; }
+      .wa-float a    { width: 50px; height: 50px; font-size: 1.3rem; }
+      .scroll-top    { bottom: 16px; left: 16px; width: 40px; height: 40px; }
+
+      /* btn */
+      .btn { font-size: 0.82rem; padding: 0.78rem 1.5rem; gap: 8px; }
+    }
+
+    /* ── Mobile pequeno (≤380px) ── */
+    @media (max-width: 380px) {
+      :root { --header-h: 56px; }
+      section    { padding: 40px 0; }
+      .container { padding: 0 0.9rem; }
+
+      .logo-wrap img { height: 30px; }
+
+      .hero-text h1  { font-size: 1.85rem; }
+      .hero-slogan   { font-size: 0.92rem; }
+      .hero-btns .btn { font-size: 0.8rem; padding: 0.72rem 1.2rem; }
+
+      .section-title { font-size: 1.55rem; }
+      .section-desc  { font-size: 0.87rem; }
+
+      .mvv-card  { padding: 22px 16px; }
+      .mvv-card h3 { font-size: 1.1rem; }
+
+      .valor-card   { padding: 20px 16px; }
+      .valor-num    { font-size: 1.6rem; }
+
+      .contato-icon  { width: 36px; height: 36px; font-size: 0.78rem; }
+      .contato-txt a,
+      .contato-txt span { font-size: 0.82rem; }
+
+      .map-wrap iframe  { height: 230px; }
+      .footer-logo img  { height: 46px; }
+
+      .vitrine-box { padding: 30px 14px; }
+      .depo-cta-box { padding: 28px 14px; }
+    }
+
+    /* ── Mobile muito pequeno (≤320px) ── */
+    @media (max-width: 320px) {
+      .container     { padding: 0 0.75rem; }
+      .hero-text h1  { font-size: 1.65rem; }
+      .hero-slogan   { font-size: 0.85rem; }
+      .section-title { font-size: 1.4rem; }
+      .btn           { font-size: 0.78rem; padding: 0.68rem 1.1rem; }
+      .mvv-card h3   { font-size: 1.05rem; }
+      .map-wrap iframe { height: 200px; }
+    }
+
+    /* ── Landscape mobile ── */
+    @media (max-height: 500px) and (orientation: landscape) {
+      #hero        { min-height: auto; padding-top: var(--header-h); padding-bottom: 48px; }
+      .hero-visual { display: none; }
+      .hero-stats  { display: none; }
+      .hero-text h1 { font-size: 2.2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up, .fade-left, .fade-right, .fade-scale { opacity: 1; transform: none; transition: none; }
+      .marquee-track  { animation: none; }
+      .hero-logo-big  { animation: none; }
+      .produto-card-img img { transition: none; }
+      .hero-text h1   { animation: none; background: none; -webkit-text-fill-color: var(--branco); }
+      .hero-desc, .hero-btns, .hero-stats { animation: none; opacity: 1; }
+      .section-tag::before { animation: none; }
+      .sobre-badge    { animation: none; }
+      .depo-cta-box::before, .vitrine-box::before { animation: none; }
+    }
+
+    /* ── BOTÃO VITRINE ── */
+    .btn-vitrine {
+      background: var(--branco);
+      border: 1.5px solid var(--branco);
+      color: var(--preto);
+    }
+    .btn-vitrine:hover {
+      background: var(--cinza-100);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255,255,255,0.15);
+    }
+
+    /* ── SEÇÃO VITRINE ── */
+    #vitrine-cta {
+      background: var(--preto);
+      padding: 96px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #vitrine-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(255,255,255,0.012) 80px, rgba(255,255,255,0.012) 81px),
+        repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(255,255,255,0.012) 80px, rgba(255,255,255,0.012) 81px);
+      pointer-events: none;
+    }
+    .vitrine-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 64px 52px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .vitrine-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+      animation: boxShimmer 3.5s linear infinite;
+    }
+    .vitrine-box-icon {
+      font-size: 3rem;
+      color: rgba(255,255,255,0.22);
+      margin-bottom: 20px;
+    }
+    .vitrine-box-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 36px;
+    }
+    @media (max-width: 599px) {
+      .vitrine-box { padding: 44px 24px; }
+      .vitrine-box-btns { flex-direction: column; }
+      .vitrine-box-btns .btn { width: 100%; justify-content: center; }
+    }
+
+    /* ══════════════════════════════════
+       EFEITOS EXTRAS
+    ══════════════════════════════════ */
+
+    /* Spotlight cursor no hero */
+    #hero-spotlight {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle 320px at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.055), transparent 70%);
+      transition: background 0.06s;
+    }
+
+    /* Partículas flutuantes */
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--branco);
+      opacity: 0;
+      animation: floatParticle var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+    }
+    @keyframes floatParticle {
+      0%   { opacity: 0; transform: translateY(0) scale(0.4); }
+      10%  { opacity: 0.25; }
+      90%  { opacity: 0.08; }
+      100% { opacity: 0; transform: translateY(-130px) scale(1); }
+    }
+
+    /* Typewriter cursor */
+    .typewriter-cursor::after {
+      content: '|';
+      color: rgba(255,255,255,0.5);
+      animation: blinkCursor 0.75s step-end infinite;
+      margin-left: 3px;
+    }
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    /* Shimmer no H1 */
+    .hero-text h1 {
+      background: linear-gradient(90deg, #fff 0%, #fff 40%, rgba(255,255,255,0.5) 50%, #fff 60%, #fff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: revealH1 0.9s cubic-bezier(0.22,1,0.36,1) 0.5s both, shimmerH1 4s linear 1.5s infinite;
+    }
+    @keyframes shimmerH1 {
+      0%   { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    /* Section-tag linha crescente */
+    .section-tag::before {
+      transform-origin: left;
+      animation: lineGrow 1.1s ease forwards;
+      animation-play-state: paused;
+    }
+    .section-tag.line-visible::before { animation-play-state: running; }
+    @keyframes lineGrow {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    /* Nav scroll spy */
+    .nav-links a.nav-active { color: var(--branco) !important; }
+    .nav-links a.nav-active::after {
+      content: '';
+      display: block;
+      height: 1px;
+      background: var(--branco);
+      margin-top: 2px;
+      animation: underlineIn 0.3s ease;
+    }
+    @keyframes underlineIn {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    /* Tilt 3D nos cards */
+    .produto-card, .valor-card, .mvv-card {
+      will-change: transform;
+      transform-style: preserve-3d;
+    }
+
+    /* Glow nos ícones sobre */
+    .sobre-item-icon {
+      transition: background var(--tr), box-shadow var(--tr), transform var(--tr);
+    }
+    .sobre-item:hover .sobre-item-icon {
+      background: var(--preto);
+      color: var(--branco);
+      box-shadow: 0 0 18px rgba(0,0,0,0.25);
+      transform: scale(1.12) rotate(-4deg);
+    }
+
+    /* Glow nos ícones contato */
+    .contato-icon {
+      transition: transform var(--tr), box-shadow var(--tr);
+    }
+    .contato-item:hover .contato-icon {
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      transform: scale(1.1);
+    }
+
+    /* Pulse no badge sobre */
+    .sobre-badge {
+      animation: badgePulse 3.5s ease-in-out infinite;
+    }
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
+      50%       { box-shadow: 0 8px 42px rgba(0,0,0,0.55), 0 0 0 6px rgba(0,0,0,0.07); }
+    }
+
+    /* Linha divisória animada entre sections */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cinza-brd), transparent);
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .section-divider.visible { opacity: 1; }
+
+    /* Hover reveal no valor-card */
+    .valor-num {
+      transition: color var(--tr), transform var(--tr);
+    }
+    .valor-card:hover .valor-num {
+      color: var(--cinza-200);
+      transform: scale(1.1);
+    }
+
+    /* Entrada suave do header */
+    #header {
+      animation: headerIn 0.6s ease both;
+    }
+    @keyframes headerIn {
+      from { transform: translateY(-100%); opacity: 0; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Texto da hero-desc com fade suave */
+    .hero-desc {
+      animation: fadeInDelay 1s ease 1s both;
+    }
+    .hero-btns {
+      animation: fadeInDelay 1s ease 1.2s both;
+    }
+    .hero-stats {
+      animation: fadeInDelay 1s ease 1.4s both;
+    }
+    @keyframes fadeInDelay {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* Marquee hover pause */
+    .marquee-strip:hover .marquee-track { animation-play-state: paused; }
+
+    /* Serviço item com barra lateral ao hover */
+    .servico-item {
+      border-left: 3px solid transparent;
+      transition: border-color var(--tr), box-shadow var(--tr), transform var(--tr);
+    }
+    .servico-item:hover {
+      border-left-color: var(--preto);
+    }
+
+    /* Depo box shimmer border */
+    .depo-cta-box {
+      position: relative;
+      overflow: hidden;
+    }
+    .depo-cta-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+      animation: boxShimmer 3.5s linear infinite;
+    }
+    @keyframes boxShimmer {
+      0%   { left: -60%; }
+      100% { left: 160%; }
+    }
+
+    /* Footer logo fade-in */
+    .footer-logo img {
+      transition: filter var(--tr), transform var(--tr);
+    }
+    .footer-logo img:hover {
+      filter: brightness(0) invert(1) drop-shadow(0 0 12px rgba(255,255,255,0.2));
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de progresso de scroll -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ══════ HEADER ══════ -->
+  <header id="header">
+    <div class="container header-inner">
+      <a href="#hero" class="logo-wrap" aria-label="Atual Design — Início">
+        <img src="images/logo.png" alt="Atual Design" loading="eager">
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#mvv">Nossa essência</a>
+        <a href="#contato">Contato</a>
+        <a href="https://wa.me/5566999996040" target="_blank" rel="noopener noreferrer" class="nav-cta">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- nav mobile -->
+  <nav id="navMenu" aria-label="Menu mobile">
+    <a href="#sobre">Sobre</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#mvv">Nossa essência</a>
+    <a href="#contato">Contato</a>
+    <a href="https://wa.me/5566999996040" target="_blank" rel="noopener noreferrer" class="nav-cta">
+      <i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
+    </a>
+  </nav>
+
+  <!-- ══════ HERO ══════ -->
+  <section id="hero" aria-label="Apresentação">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="hero-tag">
+            <i class="fa-solid fa-couch"></i>
+            Estofados sob medida · Desde 2011
+          </div>
+          <h1>Atual<br>Design</h1>
+          <p class="hero-slogan typewriter-cursor" id="heroSlogan"></p>
+          <p class="hero-desc">Sofás, poltronas, camas e cabeceiras criados com design exclusivo, materiais de primeira linha e acabamento impecável. Transformamos o seu sonho em realidade.</p>
+          <div class="hero-btns">
+            <a href="https://wa.me/5566999996040?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento%20para%20estofados!" target="_blank" rel="noopener noreferrer" class="btn btn-branco">
+              <i class="fa-brands fa-whatsapp"></i> Solicitar orçamento
+            </a>
+            <a href="#produtos" class="btn btn-outline-white">
+              <i class="fa-solid fa-arrow-down"></i> Ver produtos
+            </a>
+          </div>
+          <div class="hero-stats" id="heroStats">
+            <div class="hero-stat">
+              <strong><span class="counter" data-target="14" data-suffix="+">0+</span></strong>
+              <span>Anos de experiência</span>
+            </div>
+            <div class="hero-stat">
+              <strong><span class="counter" data-target="100" data-suffix="%">0%</span></strong>
+              <span>Personalizado</span>
+            </div>
+            <div class="hero-stat">
+              <strong>1ª</strong>
+              <span>Linha de materiais</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-logo-wrap">
+            <img src="images/logo.png" alt="" class="hero-logo-big" loading="eager">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="hero-spotlight" aria-hidden="true"></div>
+    <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
+    <div class="hero-stripe"></div>
+  </section>
+
+  <!-- ══════ MARQUEE ══════ -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item"><i class="fa-solid fa-circle"></i> Sofás sob medida</span>
+      <span class="marquee-item"><i class="fa-solid fa-circle"></i> Poltronas exclusivas</span>
+      <span class="marquee-item"><i class="fa-solid fa-circle"></i> Camas e cabeceiras</span>
+      <span class="marquee-item"><i class="fa-solid fa-circle"></i> Reformas premium</span>
+      <span class="marquee-item"><i class="fa-solid fa-circle"></i> Materiais de 1ª linha</span>
+      <span class="marquee-item"><i class="fa-solid fa-circle"></i> Desde 2011</span>
+      <span class="marquee-item"><i class="fa-solid fa-circle"></i> Do seu jeito</span>
+      <span class="marquee-item"><i class="fa-solid fa-circle"></i> Sofás sob medida</span>
+      <span class="marquee-item"><i class="fa-solid fa-circle"></i> Poltronas exclusivas</span>
+      <span class="marquee-item"><i class="fa-solid fa-circle"></i> Camas e cabeceiras</span>
+      <span class="marquee-item"><i class="fa-solid fa-circle"></i> Reformas premium</span>
+      <span class="marquee-item"><i class="fa-solid fa-circle"></i> Materiais de 1ª linha</span>
+      <span class="marquee-item"><i class="fa-solid fa-circle"></i> Desde 2011</span>
+      <span class="marquee-item"><i class="fa-solid fa-circle"></i> Do seu jeito</span>
+    </div>
+  </div>
+
+  <!-- ══════ SOBRE ══════ -->
+  <section id="sobre">
+    <div class="container">
+      <div class="sobre-grid">
+        <div class="sobre-visual fade-scale" aria-hidden="true">
+          <div class="sobre-img-main">
+            <img src="images/sofa-marrom.jpg" alt="Sofá estofado Atual Design — qualidade e acabamento impecável" loading="lazy">
+          </div>
+          <div class="sobre-badge">
+            <strong>14+</strong>
+            <span>Anos no mercado</span>
+          </div>
+        </div>
+
+        <div class="sobre-text fade-right">
+          <span class="section-tag">Nossa história</span>
+          <h2 class="section-title">Nasceu de uma <em>paixão</em> pelo ofício</h2>
+          <p style="font-size: 0.95rem; color: #555; line-height: 1.82; margin-bottom: 14px;">Em 2011, após encerrar seu vínculo com uma empresa, o fundador decidiu seguir seu próprio caminho como microempreendedor individual, dedicando-se a reformas e criações de estofados com seriedade e paixão.</p>
+          <p style="font-size: 0.95rem; color: #555; line-height: 1.82;">Em julho de 2017, a <strong>Atual Design</strong> foi oficialmente fundada, consolidando-se como especialista em reforma e fabricação de estofados sob medida. Tradição e inovação unidas no mesmo propósito: entregar o que o cliente sonha.</p>
+
+          <div class="sobre-list">
+            <div class="sobre-item">
+              <div class="sobre-item-icon"><i class="fa-solid fa-scissors"></i></div>
+              <span><strong>Fabricação sob medida</strong> com acabamento impecável em cada detalhe</span>
+            </div>
+            <div class="sobre-item">
+              <div class="sobre-item-icon"><i class="fa-solid fa-gem"></i></div>
+              <span><strong>Materiais de primeira linha</strong> — zero improvisos ou atalhos</span>
+            </div>
+            <div class="sobre-item">
+              <div class="sobre-item-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <span><strong>Conforto e durabilidade</strong> garantidos em cada peça entregue</span>
+            </div>
+            <div class="sobre-item">
+              <div class="sobre-item-icon"><i class="fa-solid fa-heart"></i></div>
+              <span><strong>Atendimento personalizado</strong> do projeto à entrega final</span>
+            </div>
+          </div>
+
+          <div class="sobre-btns">
+            <a href="https://wa.me/5566999996040?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20Atual%20Design!" target="_blank" rel="noopener noreferrer" class="btn btn-preto">
+              <i class="fa-brands fa-whatsapp"></i> Fale conosco
+            </a>
+            <a href="#produtos" class="btn btn-outline">
+              <i class="fa-solid fa-arrow-down"></i> Ver produtos
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ PRODUTOS ══════ -->
+  <section id="produtos">
+    <div class="container">
+      <div class="produtos-intro fade-up">
+        <span class="section-tag light">O que criamos</span>
+        <h2 class="section-title white" style="text-align: center;">Nossas <em>peças</em></h2>
+        <p class="section-desc white">Design exclusivo, materiais premium e acabamento que supera expectativas — em cada peça que sai de nossas mãos.</p>
+      </div>
+
+      <div class="produtos-grid">
+        <div class="produto-card fade-scale d1">
+          <div class="produto-card-img">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80" alt="Sofá sob medida Atual Design" loading="lazy">
+          </div>
+          <div class="produto-card-overlay">
+            <div class="produto-card-icon"><i class="fa-solid fa-couch"></i></div>
+            <h3>Sofás</h3>
+            <p>Design exclusivo e conforto em cada costura. Do modelo mais clássico ao mais contemporâneo.</p>
+          </div>
+        </div>
+
+        <div class="produto-card fade-scale d2">
+          <div class="produto-card-img">
+            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&q=80" alt="Poltrona exclusiva Atual Design" loading="lazy">
+          </div>
+          <div class="produto-card-overlay">
+            <div class="produto-card-icon"><i class="fa-solid fa-chair"></i></div>
+            <h3>Poltronas</h3>
+            <p>Peças que são destaque em qualquer ambiente — estilo e conforto no lugar certo.</p>
+          </div>
+        </div>
+
+        <div class="produto-card fade-scale d3">
+          <div class="produto-card-img">
+            <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=600&q=80" alt="Cama estofada Atual Design" loading="lazy">
+          </div>
+          <div class="produto-card-overlay">
+            <div class="produto-card-icon"><i class="fa-solid fa-bed"></i></div>
+            <h3>Camas</h3>
+            <p>Camas estofadas que transformam o quarto num espaço de elegância e descanso real.</p>
+          </div>
+        </div>
+
+        <div class="produto-card fade-scale d4">
+          <div class="produto-card-img">
+            <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=600&q=80" alt="Cabeceira personalizada Atual Design" loading="lazy">
+          </div>
+          <div class="produto-card-overlay">
+            <div class="produto-card-icon"><i class="fa-solid fa-star"></i></div>
+            <h3>Cabeceiras</h3>
+            <p>O detalhe que muda tudo. Cabeceiras personalizadas para o seu estilo e espaço.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top: 48px;" class="fade-up">
+        <a href="https://wa.me/5566999996040?text=Ol%C3%A1%2C%20quero%20solicitar%20um%20or%C3%A7amento!" target="_blank" rel="noopener noreferrer" class="btn btn-branco">
+          <i class="fa-brands fa-whatsapp"></i> Solicitar orçamento
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ SERVIÇOS ══════ -->
+  <section id="servicos">
+    <div class="container">
+      <div class="servicos-grid">
+        <div class="servicos-visual fade-left" aria-hidden="true">
+          <div class="servicos-img">
+            <img src="images/poltronas-brancas.jpg" alt="Poltronas estofadas sob medida — Atual Design" loading="lazy">
+          </div>
+          <div class="servicos-detalhe">
+            <i class="fa-solid fa-scissors"></i>
+            <span>Reforma</span>
+          </div>
+        </div>
+
+        <div class="fade-right">
+          <span class="section-tag">O que fazemos</span>
+          <h2 class="section-title">Serviços com <em>excelência</em></h2>
+          <p class="section-desc">Da reforma ao novo — cuidamos do seu estofado do início ao fim, com os melhores materiais e técnicas do mercado.</p>
+
+          <div class="servicos-lista">
+            <div class="servico-item fade-up d1">
+              <span class="servico-num">01</span>
+              <div class="servico-txt">
+                <h3>Reforma completa</h3>
+                <p>Devolemos a vida ao seu estofado — estrutura, espuma, tecido e acabamento renovados com qualidade de fábrica.</p>
+              </div>
+            </div>
+            <div class="servico-item fade-up d2">
+              <span class="servico-num">02</span>
+              <div class="servico-txt">
+                <h3>Reestofamento sob medida</h3>
+                <p>Troca de tecido e espuma com materiais selecionados, mantendo o design original ou criando algo novo.</p>
+              </div>
+            </div>
+            <div class="servico-item fade-up d3">
+              <span class="servico-num">03</span>
+              <div class="servico-txt">
+                <h3>Restauração de peças antigas</h3>
+                <p>Recuperamos sofás e poltronas com valor sentimental, devolvendo conforto e beleza sem perder a essência.</p>
+              </div>
+            </div>
+            <div class="servico-item fade-up d4">
+              <span class="servico-num">04</span>
+              <div class="servico-txt">
+                <h3>Fabricação de novos estofados</h3>
+                <p>Criamos peças do zero, do projeto ao produto final, exatamente como você imaginou.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ MVV ══════ -->
+  <section id="mvv">
+    <div class="container" style="position: relative; z-index: 1;">
+      <div class="mvv-header fade-up">
+        <span class="section-tag light">Nossa essência</span>
+        <h2 class="section-title white">O que nos <em>move</em></h2>
+      </div>
+      <div class="mvv-grid">
+        <div class="mvv-card fade-scale d1">
+          <div class="mvv-card-num">01</div>
+          <div class="mvv-icon"><i class="fa-solid fa-eye"></i></div>
+          <h3>Visão</h3>
+          <p>Ser referência nacional em estofados de alta qualidade, reconhecida pelo conforto, durabilidade e design sofisticado, transformando ambientes em espaços de bem-estar e elegância.</p>
+        </div>
+        <div class="mvv-card fade-scale d2">
+          <div class="mvv-card-num">02</div>
+          <div class="mvv-icon"><i class="fa-solid fa-bullseye"></i></div>
+          <h3>Missão</h3>
+          <p>Oferecer estofados personalizados que unem conforto e resistência, utilizando apenas materiais de primeira linha e acabamento impecável, transformando os sonhos dos clientes em realidade.</p>
+        </div>
+        <div class="mvv-card fade-scale d3">
+          <div class="mvv-card-num">03</div>
+          <div class="mvv-icon"><i class="fa-solid fa-gem"></i></div>
+          <h3>Valores</h3>
+          <p>Qualidade, confiabilidade, transparência, personalização, estética e respeito ao cliente. Cada entrega reflete cuidado, dedicação e compromisso com a satisfação total.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ VALORES ══════ -->
+  <section id="valores">
+    <div class="container">
+      <div class="valores-header fade-up">
+        <span class="section-tag">Nossos pilares</span>
+        <h2 class="section-title">O que nos <em>guia</em></h2>
+      </div>
+      <div class="valores-grid">
+        <div class="valor-card fade-scale d1">
+          <div class="valor-num">01</div>
+          <h3>Qualidade</h3>
+          <p>Trabalhamos apenas com materiais superiores, garantindo excelência em cada detalhe — sem concessões.</p>
+        </div>
+        <div class="valor-card fade-scale d2">
+          <div class="valor-num">02</div>
+          <h3>Confiabilidade</h3>
+          <p>Cumprimos o que prometemos, assegurando durabilidade e conforto em cada peça entregue.</p>
+        </div>
+        <div class="valor-card fade-scale d3">
+          <div class="valor-num">03</div>
+          <h3>Transparência</h3>
+          <p>Rejeitamos improvisos e materiais de segunda. Honestidade em cada processo, do orçamento à entrega.</p>
+        </div>
+        <div class="valor-card fade-scale d4">
+          <div class="valor-num">04</div>
+          <h3>Personalização</h3>
+          <p>Desenvolvemos estofados sob medida, do jeito que o cliente sonha. Sua ideia, nossa execução.</p>
+        </div>
+        <div class="valor-card fade-scale d5">
+          <div class="valor-num">05</div>
+          <h3>Estética</h3>
+          <p>Criamos peças com design moderno e acabamento impecável, que transformam qualquer ambiente.</p>
+        </div>
+        <div class="valor-card fade-scale d6">
+          <div class="valor-num">06</div>
+          <h3>Respeito ao cliente</h3>
+          <p>Cada produto reflete cuidado e compromisso com a satisfação. Você é a razão de existirmos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ DEPOIMENTOS ══════ -->
+  <section id="depoimentos">
+    <div class="container">
+      <div class="depo-header fade-up">
+        <span class="section-tag light">O que dizem</span>
+        <h2 class="section-title white">Clientes que <em>confiam</em></h2>
+      </div>
+      <div class="depo-cta-box fade-scale">
+        <i class="fa-brands fa-google"></i>
+        <div class="stars">
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <p>Nossos clientes compartilham suas experiências no Google. Acesse nossas avaliações e veja o que eles dizem sobre a qualidade, o atendimento e o resultado final dos nossos estofados.</p>
+        <a href="https://www.google.com/maps/?cid=16512013913506977446" target="_blank" rel="noopener noreferrer" class="btn btn-outline-white">
+          <i class="fa-brands fa-google"></i> Ver avaliações no Google
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ CONTATO ══════ -->
+  <section id="contato">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 56px;" class="fade-up">
+        <span class="section-tag" style="justify-content: center;">Fale conosco</span>
+        <h2 class="section-title" style="text-align: center;">Vamos criar <em>juntos</em></h2>
+        <p class="section-desc" style="text-align: center; margin: 0 auto;">Solicite seu orçamento sem compromisso e dê o primeiro passo para o estofado dos seus sonhos.</p>
+      </div>
+
+      <div class="contato-grid">
+        <div class="fade-left">
+          <div class="contato-itens">
+            <div class="contato-item">
+              <div class="contato-icon"><i class="fa-brands fa-whatsapp"></i></div>
+              <div class="contato-txt">
+                <strong>WhatsApp</strong>
+                <a href="https://wa.me/5566999996040" target="_blank" rel="noopener noreferrer">(66) 99999-6040</a>
+              </div>
+            </div>
+            <div class="contato-item">
+              <div class="contato-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="contato-txt">
+                <strong>E-mail</strong>
+                <a href="mailto:atualdesignestofados@gmail.com">atualdesignestofados@gmail.com</a>
+              </div>
+            </div>
+            <div class="contato-item">
+              <div class="contato-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="contato-txt">
+                <strong>Endereço</strong>
+                <span>Rua Jaboticabal, 887 — Res. Iporã</span>
+              </div>
+            </div>
+            <div class="contato-item">
+              <div class="contato-icon"><i class="fa-solid fa-id-card"></i></div>
+              <div class="contato-txt">
+                <strong>CNPJ</strong>
+                <span>28.018.681/0001-34</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="horario-box">
+            <h3><i class="fa-solid fa-clock" style="margin-right: 6px;"></i> Horário de atendimento</h3>
+            <p><strong>Segunda a sexta</strong><br>07:30 – 11:30 e 13:30 – 17:30</p>
+          </div>
+
+          <div class="sociais">
+            <a href="https://www.instagram.com/atualdesignestofadosoficial/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram Atual Design">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/atualdesignn" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook Atual Design">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="https://wa.me/5566999996040" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp Atual Design">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="fade-right">
+          <div class="map-wrap">
+            <iframe
+              src="https://maps.google.com/maps?cid=16512013913506977446&output=embed"
+              title="Localização da Atual Design"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ FOOTER ══════ -->
+  <footer id="footer">
+    <div class="footer-stripe"></div>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="Atual Design">
+        </div>
+        <div class="footer-info">
+          <strong>Atual Design</strong><br>
+          CNPJ 28.018.681/0001-34<br>
+          Rua Jaboticabal, 887 — Res. Iporã<br>
+          (66) 99999-6040 · atualdesignestofados@gmail.com
+        </div>
+        <div class="sociais">
+          <a href="https://www.instagram.com/atualdesignestofadosoficial/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://www.facebook.com/atualdesignn" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="https://wa.me/5566999996040" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+      <p class="footer-copy">© 2025 Atual Design. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Rodapé MonteSite - Atualização Automática -->
+  <div id="montesite-footer-badge"></div>
+  <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+
+  <!-- ══════ FLUTUANTES ══════ -->
+  <div class="wa-float" aria-label="Contato via WhatsApp">
+    <a href="https://wa.me/5566999996040?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento!" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Voltar ao topo">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+  <script>
+    /* ── HEADER SCROLL + PROGRESS ── */
+    const header = document.getElementById('header');
+    const scrollProgress = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      header.classList.toggle('scrolled', scrolled > 20);
+      document.getElementById('scrollTop').classList.toggle('show', scrolled > 300);
+      const total = document.body.scrollHeight - window.innerHeight;
+      scrollProgress.style.width = (scrolled / total * 100) + '%';
+    }, { passive: true });
+
+    /* ── SCROLL TOP ── */
+    document.getElementById('scrollTop').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ── HAMBURGER ── */
+    const hamburger = document.getElementById('hamburger');
+    const navMenu   = document.getElementById('navMenu');
+    hamburger.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
+    });
+    navMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', false);
+      });
+    });
+
+    /* ── FADE-IN SCROLL ── */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up, .fade-left, .fade-right, .fade-scale').forEach(el => observer.observe(el));
+
+    /* ── SECTION-TAG LINE GROW ── */
+    const tagObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('line-visible'); tagObs.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.section-tag').forEach(el => tagObs.observe(el));
+
+    /* ── COUNTER ── */
+    function animateCount(el) {
+      const target = +el.dataset.target;
+      const suffix = el.dataset.suffix || '';
+      const duration = 1800;
+      const start = performance.now();
+      function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(ease * target) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    const statsObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.counter').forEach(animateCount);
+          statsObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    const heroStats = document.getElementById('heroStats');
+    if (heroStats) statsObs.observe(heroStats);
+
+    /* ── TYPEWRITER HERO SLOGAN ── */
+    (function() {
+      const el = document.getElementById('heroSlogan');
+      if (!el) return;
+      const text = 'Do seu jeito';
+      let i = 0;
+      function type() {
+        if (i <= text.length) {
+          el.textContent = text.slice(0, i);
+          i++;
+          setTimeout(type, i === 1 ? 900 : 80);
+        } else {
+          el.classList.remove('typewriter-cursor');
+          setTimeout(() => el.classList.add('typewriter-cursor'), 2000);
+        }
+      }
+      setTimeout(type, 1200);
+    })();
+
+    /* ── HERO SPOTLIGHT ── */
+    (function() {
+      const hero = document.getElementById('hero');
+      const spotlight = document.getElementById('hero-spotlight');
+      if (!hero || !spotlight) return;
+      hero.addEventListener('mousemove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+        const y = ((e.clientY - rect.top)  / rect.height * 100).toFixed(1);
+        spotlight.style.setProperty('--mx', x + '%');
+        spotlight.style.setProperty('--my', y + '%');
+      }, { passive: true });
+    })();
+
+    /* ── HERO PARTICLES ── */
+    (function() {
+      const container = document.getElementById('heroParticles');
+      if (!container) return;
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.classList.add('particle');
+        const size = (Math.random() * 3 + 1.5).toFixed(1);
+        p.style.cssText = [
+          `width:${size}px`, `height:${size}px`,
+          `left:${(Math.random()*100).toFixed(1)}%`,
+          `top:${(Math.random()*80 + 10).toFixed(1)}%`,
+          `--dur:${(Math.random()*8 + 6).toFixed(1)}s`,
+          `--delay:${(Math.random()*6).toFixed(1)}s`
+        ].join(';');
+        container.appendChild(p);
+      }
+    })();
+
+    /* ── TILT 3D ── */
+    (function() {
+      const cards = document.querySelectorAll('.produto-card, .valor-card, .mvv-card');
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const cx = rect.left + rect.width  / 2;
+          const cy = rect.top  + rect.height / 2;
+          const dx = (e.clientX - cx) / (rect.width  / 2);
+          const dy = (e.clientY - cy) / (rect.height / 2);
+          const maxT = card.classList.contains('produto-card') ? 6 : 8;
+          card.style.transform = `perspective(600px) rotateY(${dx * maxT}deg) rotateX(${-dy * maxT}deg) scale(1.02)`;
+        }, { passive: true });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+          card.style.transition = 'transform 0.5s ease';
+          setTimeout(() => card.style.transition = '', 500);
+        });
+      });
+    })();
+
+    /* ── MAGNETIC BUTTONS ── */
+    (function() {
+      const btns = document.querySelectorAll('.btn-preto, .btn-branco');
+      btns.forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width  / 2)) * 0.22;
+          const dy = (e.clientY - (rect.top  + rect.height / 2)) * 0.22;
+          btn.style.transform = `translate(${dx}px, ${dy}px) translateY(-2px)`;
+        }, { passive: true });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    })();
+
+    /* ── NAV SCROLL SPY ── */
+    (function() {
+      const sections = document.querySelectorAll('section[id], div[id="sobre"], div[id="produtos"]');
+      const navAs = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+      const spyObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            navAs.forEach(a => a.classList.remove('nav-active'));
+            const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+            if (active) active.classList.add('nav-active');
+          }
+        });
+      }, { threshold: 0.35 });
+      document.querySelectorAll('section[id]').forEach(s => spyObs.observe(s));
+    })();
+
+    /* ── PARALLAX HERO BG ── */
+    (function() {
+      const hero = document.getElementById('hero');
+      if (!hero) return;
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        hero.style.backgroundPositionY = `calc(center + ${y * 0.25}px)`;
+      }, { passive: true });
+    })();
+
+    /* ── RIPPLE ── */
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const r = document.createElement('span');
+        r.classList.add('ripple');
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+        this.appendChild(r);
+        r.addEventListener('animationend', () => r.remove());
+      });
+    });
+  </script>
+</body>
+</html>
